@@ -3,14 +3,16 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
+use App\Models\Team;
+use App\Models\Tournament;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'gamertag', 'email', 'birth_date', 'password', 'role', 'ranking_points'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -26,7 +28,19 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'birth_date'    => 'date',
             'password' => 'hashed',
+            'ranking_points'    => 'integer',
         ];
+    }
+
+    public function teams(): HasMany
+    {
+        return $this->hasMany(Team::class, 'captain_id');
+    }
+
+    public function organizedTournaments(): HasMany
+    {
+        return $this->hasMany(Tournament::class, 'organizer_id');
     }
 }
