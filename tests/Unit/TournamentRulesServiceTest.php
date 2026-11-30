@@ -4,13 +4,15 @@ namespace Test\Feature;
 
 use Carbon\Carbon;
 use InvalidArgumentsException;
+use Tests\TestCase;
+use Illuminate\Foundation\Testing\Attributes\UnitTest;
 
 class TournamentRulesServiceTest extends TestCase
 {
     public function isElegibleAge(string $birthDate, ?string $referenceDate = null): bool
     {
         $birth =Carbon::parse($birthDate);
-        $reference = $referenceDate ? Carbon::parse($referenceDate) : Carbon::now()
+        $reference = $referenceDate ? Carbon::parse($referenceDate) : Carbon::now();
 
         if ($birth->isAfter($reference)) {
             return false;
