@@ -17,7 +17,7 @@ class TournamentRuleService
             return false;
         }
 
-        return $birth->diffYears($reference) >= 16;
+        return $birth->diffInYears($reference) >= 16;
     }
 
     // RN02 - Limite Rígido de Vagas
