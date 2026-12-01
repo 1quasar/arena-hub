@@ -1,9 +1,9 @@
-set<?php
+<?php
 
 namespace App\Services;
 
 use Carbon\Carbon;
-use InvalidArgumentsException;
+use InvalidArgumentException;
 
 class TournamentRuleService
 {
@@ -17,14 +17,14 @@ class TournamentRuleService
             return false;
         }
 
-        return $birth->diffYears($reference) >= 16;
+        return $birth->diffInYears($reference) >= 16;
     }
 
     // RN02 - Limite Rígido de Vagas
     public function calculatePrizeDistribution(float $entryFee, int $confirmedTeams): array
     {
         if ($entryFee < 0 || $confirmedTeams < 0) {
-            throw new InvalidArgumentsException('Taxa de inscrição e quantidade de equipes não podem ser negativas.');
+            throw new InvalidArgumentException('Taxa de inscrição e quantidade de equipes não podem ser negativas.');
         }
 
         $grossTotal = round($entryFee * $confirmedTeams, 2);
@@ -45,7 +45,7 @@ class TournamentRuleService
     }
 
 
-    public function calculateUpdateRanking(int $currentPoints, bool $won): int 
+    public function calculateUpdateRanking(int $currentPoints, bool $won): int
     {
         if ($won) {
             return $currentPoints + 25;
