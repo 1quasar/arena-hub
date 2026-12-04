@@ -30,6 +30,10 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'role' => 'organizer',
+            'gamertag' => null,
+            'birth_date' => null,
+            'ranking_points' => null,
         ];
     }
 
@@ -41,5 +45,41 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
+    }
+
+    /**
+     * Configure user as an organizer (no player-only fields).
+     */
+    public function organizer(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => 'organizer',
+            'gamertag' => null,
+            'birth_date' => null,
+            'ranking_points' => null,
+        ]);
+    }
+
+    /**
+     * Configure user as a player with required player fields.
+     */
+    public function player(array $overrides = []): static
+    {
+        return $this->state(fn (array $attributes) => array_merge([
+            'role' => 'player',
+            'gamertag' => fake()->unique()->userName(),
+            'birth_date' => fake()->date('Y-m-d', '-16 years'),
+            'ranking_points' => 100,
+        ], $overrides));
+    }
+
+    /**
+     * Configure user as a player with required captain fields.
+     */
+    public function captain(array $overrides = []): static
+    {
+        return $this->player(array_merge([
+        'role' => 'captain',
+    ], $overrides));
     }
 }

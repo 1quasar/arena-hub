@@ -29,7 +29,7 @@ class Tournament extends Model
     public function registrations(): HasMany
     {
         return $this->hasMany(Registration::class);
-    } 
+    }
 
     public function matches(): HasMany
     {

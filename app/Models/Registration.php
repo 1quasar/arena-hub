@@ -6,6 +6,8 @@ use App\Models\Team;
 use App\Models\Tournament;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+
 
 #[Fillable(['tournament_id', 'team_id', 'status'])]
 class Registration extends Model

@@ -12,10 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('gamertag')->unique()->after('name');
-            $table->date('birth_date')->nullable()->after('email');
-            $table->string('role')->default('player')->after('password');
-            $table->integer('ranking_points')->default(100)->after('role');
+            $table->string('gamertag')->nullable()
+                ->unique()->after('name');
+            $table->date('birth_date')->nullable()
+                ->after('email');
+            $table->string('role')->nullable()
+                ->default('player')->after('password');
+            $table->integer('ranking_points')->nullable()
+                ->default(100)->after('role');
         });
     }
 
